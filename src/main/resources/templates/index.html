@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Ordering System - Restaurant Portal</title>
+    <link rel="stylesheet" th:href="@{/styles.css}">
+    <style>
+        .hero-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        .hero-section h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .hero-section p {
+            font-size: 20px;
+            max-width: 600px;
+            margin: 0 auto 40px;
+            opacity: 0.9;
+        }
+
+        .features-section {
+            padding: 80px 0;
+            background: #f8f9fa;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .feature-card {
+            background: white;
+            border-radius: 15px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .feature-icon {
+            font-size: 50px;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .feature-card h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .feature-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .cta-section {
+            padding: 80px 0;
+            text-align: center;
+            background: white;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .restaurant-showcase {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+
+        .restaurant-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 40px auto 0;
+            padding: 0 20px;
+        }
+
+        .restaurant-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: transform 0.3s;
+        }
+
+        .restaurant-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255,255,255,0.15);
+        }
+
+        .restaurant-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        footer {
+            background: #333;
+            color: white;
+            padding: 60px 0 30px;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            opacity: 0.8;
+            transition: opacity 0.3s;
+        }
+
+        .footer-links a:hover {
+            opacity: 1;
+        }
+
+        .copyright {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            opacity: 0.6;
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            .hero-section h1 {
+                font-size: 36px;
+            }
+
+            .hero-section p {
+                font-size: 18px;
+                padding: 0 20px;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .cta-buttons .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <h1>🍽️ Food Ordering System</h1>
+        <p>Professional restaurant management platform for modern food businesses. Manage orders, menus, and customer relationships in one place.</p>
+        <div class="cta-buttons">
+            <a href="/restaurant/login" class="btn btn-primary" style="background: white; color: #667eea;">
+                📱 Restaurant Login
+            </a>
+            <a href="#features" class="btn" style="background: rgba(255,255,255,0.2); color: white; backdrop-filter: blur(10px);">
+                🚀 Learn More
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section id="features" class="features-section">
+    <div class="container">
+        <h2 style="text-align: center; font-size: 36px; margin-bottom: 60px; color: #333;">Why Choose Our Platform</h2>
+        <div class="feature-grid">
+            <div class="feature-card">
+                <span class="feature-icon">📱</span>
+                <h3>Mobile-Ready API</h3>
+                <p>Fully RESTful API endpoints ready for mobile app integration. Supports real-time order updates and notifications.</p>
+            </div>
+
+            <div class="feature-card">
+                <span class="feature-icon">📊</span>
+                <h3>Smart Dashboard</h3>
+                <p>Real-time analytics and insights into your restaurant performance, sales trends, and customer behavior.</p>
+            </div>
+
+            <div class="feature-card">
+                <span class="feature-icon">⚡</span>
+                <h3>Real-Time Orders</h3>
+                <p>Instant order notifications and status updates. Keep your kitchen synchronized with incoming orders.</p>
+            </div>
+
+            <div class="feature-card">
+                <span class="feature-icon">🍽️</span>
+                <h3>Menu Management</h3>
+                <p>Easily add, edit, or disable menu items. Set prices, categories, and availability with a few clicks.</p>
+            </div>
+
+            <div class="feature-card">
+                <span class="feature-icon">🔒</span>
+                <h3>Secure & Reliable</h3>
+                <p>Built with Spring Security and PostgreSQL. Your data is safe, backed up, and always available.</p>
+            </div>
+
+            <div class="feature-card">
+                <span class="feature-icon">📈</span>
+                <h3>Business Insights</h3>
+                <p>Detailed reports on sales, popular items, peak hours, and customer preferences to grow your business.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Restaurant Showcase -->
+<section class="restaurant-showcase">
+    <div class="container">
+        <h2 style="text-align: center; font-size: 36px; margin-bottom: 20px;">Featured Restaurants</h2>
+        <p style="text-align: center; max-width: 600px; margin: 0 auto 40px; opacity: 0.9;">
+            Join thousands of successful restaurants using our platform
+        </p>
+        <div class="restaurant-grid">
+            <div class="restaurant-card">
+                <span class="restaurant-icon">🍕</span>
+                <h3>Pizza Palace</h3>
+                <p>"Increased orders by 40% after joining the platform!"</p>
+            </div>
+
+            <div class="restaurant-card">
+                <span class="restaurant-icon">🍔</span>
+                <h3>Burger Barn</h3>
+                <p>"The dashboard helped us optimize our menu and reduce waste."</p>
+            </div>
+
+            <div class="restaurant-card">
+                <span class="restaurant-icon">🍣</span>
+                <h3>Sushi Spot</h3>
+                <p>"Customer satisfaction improved with real-time order tracking."</p>
+            </div>
+
+            <div class="restaurant-card">
+                <span class="restaurant-icon">☕</span>
+                <h3>Coffee Corner</h3>
+                <p>"Easy to use and our customers love the mobile ordering."</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Call to Action -->
+<section class="cta-section">
+    <div class="container">
+        <h2 style="font-size: 36px; margin-bottom: 20px; color: #333;">Ready to Transform Your Restaurant?</h2>
+        <p style="font-size: 18px; color: #666; max-width: 600px; margin: 0 auto 40px;">
+            Join thousands of restaurants already growing their business with our platform.
+            Start managing orders efficiently today!
+        </p>
+        <div class="cta-buttons">
+            <a href="/restaurant/login" class="btn btn-primary" style="padding: 18px 40px; font-size: 18px;">
+                🚀 Get Started Now
+            </a>
+            <a href="#contact" class="btn btn-secondary" style="padding: 18px 40px; font-size: 18px;">
+                📞 Contact Sales
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer id="contact">
+    <div class="footer-content">
+        <h2 style="font-size: 28px; margin-bottom: 20px;">Food Ordering System</h2>
+        <p style="opacity: 0.8; max-width: 600px; margin: 0 auto;">
+            Professional restaurant management platform for the digital age.
+            Streamline operations, boost sales, and delight customers.
+        </p>
+
+        <div class="footer-links">
+            <a href="#">Home</a>
+            <a href="#features">Features</a>
+            <a href="/restaurant/login">Login</a>
+            <a href="#">Pricing</a>
+            <a href="#">Contact</a>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
+        </div>
+
+        <div class="api-info">
+            <h3 style="margin-bottom: 15px; font-size: 18px;">📱 Mobile API Endpoints</h3>
+            <div style="background: rgba(255,255,255,0.1); padding: 15px; border-radius: 10px; font-family: monospace; font-size: 14px; text-align: left; max-width: 600px; margin: 0 auto;">
+                <div>GET /api/restaurants - List all restaurants</div>
+                <div>GET /api/restaurants/{id}/menu - Get restaurant menu</div>
+                <div>POST /api/restaurants/{id}/order - Create new order</div>
+                <div>GET /api/health - API health check</div>
+            </div>
+        </div>
+
+        <div class="copyright">
+            <p>© 2024 Food Ordering System. All rights reserved.</p>
+            <p style="margin-top: 10px; font-size: 12px;">
+                Built with Spring Boot, PostgreSQL, and Thymeleaf.
+            </p>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Smooth scrolling for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const targetId = this.getAttribute('href');
+            if (targetId === '#') return;
+
+            const targetElement = document.querySelector(targetId);
+            if (targetElement) {
+                targetElement.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        });
+    });
+
+    // Animate elements on scroll
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
+            }
+        });
+    }, observerOptions);
+
+    // Observe feature cards and restaurant cards
+    document.querySelectorAll('.feature-card, .restaurant-card').forEach(card => {
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(20px)';
+        card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+        observer.observe(card);
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurant Login - Food Ordering System</title>
+    <link rel="stylesheet" th:href="@{/styles.css}">
+</head>
+<body class="login-page">
+<div class="login-container">
+    <div class="login-header">
+        <h1>🍽️ Restaurant Portal</h1>
+        <p>Sign in to manage your restaurant</p>
+    </div>
+
+    <form th:action="@{/restaurant/login}" method="post" class="login-form">
+        <div th:if="${error}" class="alert alert-error">
+            <span th:text="${error}"></span>
+        </div>
+
+        <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required
+                   placeholder="Enter your email">
+        </div>
+
+        <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" required
+                   placeholder="Enter your password">
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">Login</button>
+
+        <div class="login-footer">
+            <p>Need an account? Contact administrator</p>
+        </div>
+    </form>
+
+    <div class="demo-credentials">
+        <h3>Demo Credentials</h3>
+        <p>Email: demo@restaurant.com</p>
+        <p>Password: demo123</p>
+    </div>
+</div>
+</body>
+</html>

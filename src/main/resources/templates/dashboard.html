@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - [[${restaurant.name}]]</title>
+    <link rel="stylesheet" th:href="@{/styles.css}">
+</head>
+<body>
+<div class="dashboard-container">
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <h2>🍽️ [[${restaurant.name}]]</h2>
+            <p>Restaurant Portal</p>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="/restaurant/dashboard" class="nav-item active">
+                📊 Dashboard
+            </a>
+            <a href="/restaurant/menu" class="nav-item">
+                📋 Menu Management
+            </a>
+            <a href="/restaurant/orders" class="nav-item">
+                📦 Orders
+            </a>
+            <a href="/restaurant/logout" class="nav-item">
+                🚪 Logout
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <p>Welcome back!</p>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <header class="main-header">
+            <h1>Dashboard Overview</h1>
+            <div class="header-actions">
+                <span class="restaurant-name">[[${restaurant.name}]]</span>
+            </div>
+        </header>
+
+        <!-- Stats Cards -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">📦</div>
+                <div class="stat-info">
+                    <h3>[[${totalOrders}]]</h3>
+                    <p>Total Orders</p>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">⏳</div>
+                <div class="stat-info">
+                    <h3>[[${pendingOrders}]]</h3>
+                    <p>Pending Orders</p>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">🍽️</div>
+                <div class="stat-info">
+                    <h3>[[${totalMenuItems}]]</h3>
+                    <p>Menu Items</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Orders -->
+        <div class="section">
+            <h2>Recent Orders</h2>
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                    <tr>
+                        <th>Order #</th>
+                        <th>Customer</th>
+                        <th>Amount</th>
+                        <th>Status</th>
+                        <th>Time</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="order : ${recentOrders}">
+                        <td th:text="${order.orderNumber}">ORD-12345</td>
+                        <td th:text="${order.customerName}">John Doe</td>
+                        <td th:text="'$' + ${order.totalAmount}">$25.99</td>
+                        <td>
+                                    <span class="status-badge"
+                                          th:classappend="${order.status == 'PENDING'} ? 'pending' :
+                                                         ${order.status == 'CONFIRMED'} ? 'confirmed' :
+                                                         ${order.status == 'PREPARING'} ? 'preparing' :
+                                                         ${order.status == 'READY'} ? 'ready' : 'delivered'"
+                                          th:text="${order.status}">
+                                        PENDING
+                                    </span>
+                        </td>
+                        <td th:text="${#temporals.format(order.orderTime, 'HH:mm')}">
+                            14:30
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="section">
+            <h2>Quick Actions</h2>
+            <div class="action-grid">
+                <a href="/restaurant/menu/add" class="action-card">
+                    <div class="action-icon">➕</div>
+                    <h3>Add New Item</h3>
+                    <p>Add new item to menu</p>
+                </a>
+
+                <a href="/restaurant/menu" class="action-card">
+                    <div class="action-icon">📋</div>
+                    <h3>Manage Menu</h3>
+                    <p>View and edit menu items</p>
+                </a>
+
+                <a href="/restaurant/orders" class="action-card">
+                    <div class="action-icon">📦</div>
+                    <h3>View All Orders</h3>
+                    <p>See all customer orders</p>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

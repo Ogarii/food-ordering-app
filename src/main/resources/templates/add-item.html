@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Menu Item</title>
+    <link rel="stylesheet" th:href="@{/styles.css}">
+</head>
+<body>
+<div class="dashboard-container">
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <h2>🍽️ Restaurant Portal</h2>
+            <p>Add Menu Item</p>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="/restaurant/dashboard" class="nav-item">
+                📊 Dashboard
+            </a>
+            <a href="/restaurant/menu" class="nav-item active">
+                📋 Menu Management
+            </a>
+            <a href="/restaurant/orders" class="nav-item">
+                📦 Orders
+            </a>
+            <a href="/restaurant/logout" class="nav-item">
+                🚪 Logout
+            </a>
+        </nav>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <header class="main-header">
+            <h1>Add New Menu Item</h1>
+            <div class="header-actions">
+                <a href="/restaurant/menu" class="btn btn-secondary">
+                    ← Back to Menu
+                </a>
+            </div>
+        </header>
+
+        <!-- Add Item Form -->
+        <div class="section">
+            <div class="form-container">
+                <form th:action="@{/restaurant/menu/add}" method="post" th:object="${menuItem}" enctype="multipart/form-data" class="item-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="name">Item Name *</label>
+                            <input type="text" id="name" th:field="*{name}" required placeholder="e.g., Margherita Pizza">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="price">Price ($) *</label>
+                            <input type="number" id="price" th:field="*{price}" step="0.01" min="0" required placeholder="e.g., 12.99">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="description">Description *</label>
+                        <textarea id="description" th:field="*{description}" rows="4" required placeholder="Describe your menu item..."></textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="category">Category *</label>
+                            <select id="category" th:field="*{category}" required>
+                                <option value="">Select a category</option>
+                                <option value="APPETIZER">Appetizer</option>
+                                <option value="MAIN_COURSE">Main Course</option>
+                                <option value="DESSERT">Dessert</option>
+                                <option value="BEVERAGE">Beverage</option>
+                                <option value="SALAD">Salad</option>
+                                <option value="SOUP">Soup</option>
+                                <option value="SIDE">Side Dish</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="available">Availability</label>
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="available" th:field="*{available}" checked>
+                                <label for="available" class="checkbox-label">Available for ordering</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="image">Upload Image *</label>
+                        <input type="file" id="image" name="image" accept="image/*" required>
+                        <small class="form-help">Select an image from your computer</small>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary btn-lg">✅ Add Menu Item</button>
+                        <a href="/restaurant/menu" class="btn btn-secondary btn-lg">❌ Cancel</a>
+                    </div>
+                </form>
+
+            </div>
+
+            <!-- Preview Card -->
+            <div class="preview-container">
+                <h3>Preview</h3>
+                <div class="menu-card preview">
+                    <div class="menu-card-header">
+                        <h3 id="preview-name">Item Name</h3>
+                        <span class="price" id="preview-price">$0.00</span>
+                    </div>
+                    <div class="menu-card-body">
+                        <p class="description" id="preview-description">Item description will appear here...</p>
+                        <div class="menu-card-meta">
+                            <span class="category" id="preview-category">Category</span>
+                            <span class="available" id="preview-availability">✅ Available</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Live preview functionality
+    document.getElementById('name').addEventListener('input', function(e) {
+        document.getElementById('preview-name').textContent = e.target.value || 'Item Name';
+    });
+
+    document.getElementById('price').addEventListener('input', function(e) {
+        const price = e.target.value ? parseFloat(e.target.value).toFixed(2) : '0.00';
+        document.getElementById('preview-price').textContent = '$' + price;
+    });
+
+    document.getElementById('description').addEventListener('input', function(e) {
+        document.getElementById('preview-description').textContent = e.target.value || 'Item description will appear here...';
+    });
+
+    document.getElementById('category').addEventListener('change', function(e) {
+        document.getElementById('preview-category').textContent = e.target.value || 'Category';
+    });
+
+    document.getElementById('available').addEventListener('change', function(e) {
+        const availabilityElement = document.getElementById('preview-availability');
+        if (e.target.checked) {
+            availabilityElement.textContent = '✅ Available';
+            availabilityElement.className = 'available';
+        } else {
+            availabilityElement.textContent = '❌ Unavailable';
+            availabilityElement.className = 'unavailable';
+        }
+    });
+</script>
+</body>
+</html>

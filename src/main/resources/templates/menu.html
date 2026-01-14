@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu Management - [[${restaurant.name}]]</title>
+    <link rel="stylesheet" th:href="@{/styles.css}">
+    <style>
+        /* Flash Messages */
+        .alert {
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            font-weight: 500;
+            position: relative;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            animation: slideIn 0.3s ease;
+        }
+
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .alert-error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .alert-close {
+            background: none;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            color: inherit;
+            opacity: 0.7;
+            padding: 0;
+            margin-left: 15px;
+        }
+
+        .alert-close:hover {
+            opacity: 1;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(-10px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border: 2px dashed #dee2e6;
+        }
+
+        .empty-icon {
+            font-size: 60px;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+
+        .empty-state h3 {
+            font-size: 24px;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .empty-state p {
+            color: #666;
+            font-size: 16px;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        /* Menu Grid Enhancements */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .menu-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid #e0e0e0;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .menu-card-image {
+            height: 200px;
+            overflow: hidden;
+            background: #f8f9fa;
+        }
+
+        .menu-card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+
+        .menu-card:hover .menu-card-image img {
+            transform: scale(1.05);
+        }
+
+        .menu-card-header {
+            padding: 20px 20px 10px;
+            border-bottom: 1px solid #e0e0e0;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .menu-card-header h3 {
+            font-size: 18px;
+            color: #333;
+            margin: 0;
+            flex: 1;
+        }
+
+        .price {
+            font-size: 20px;
+            font-weight: 700;
+            color: #667eea;
+            white-space: nowrap;
+            margin-left: 15px;
+        }
+
+        .menu-card-body {
+            padding: 15px 20px;
+        }
+
+        .description {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            font-size: 14px;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .menu-card-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+        }
+
+        .category {
+            background: #f0f2ff;
+            color: #667eea;
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-weight: 500;
+        }
+
+        .available {
+            color: #28a745;
+            font-weight: 500;
+        }
+
+        .unavailable {
+            color: #dc3545;
+            font-weight: 500;
+        }
+
+        .menu-card-actions {
+            padding: 15px 20px 20px;
+            display: flex;
+            gap: 10px;
+            border-top: 1px solid #e0e0e0;
+            background: #f8f9fa;
+        }
+
+        .btn-sm {
+            padding: 8px 16px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+<div class="dashboard-container">
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <h2>🍽️ [[${restaurant.name}]]</h2>
+            <p>Restaurant Portal</p>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="/restaurant/dashboard" class="nav-item">
+                📊 Dashboard
+            </a>
+            <a href="/restaurant/menu" class="nav-item active">
+                📋 Menu Management
+            </a>
+            <a href="/restaurant/orders" class="nav-item">
+                📦 Orders
+            </a>
+            <a href="/restaurant/logout" class="nav-item">
+                🚪 Logout
+            </a>
+        </nav>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <header class="main-header">
+            <h1>Menu Management</h1>
+            <div class="header-actions">
+                <a href="/restaurant/menu/add" class="btn btn-primary">
+                    ➕ Add New Item
+                </a>
+            </div>
+        </header>
+
+        <!-- Flash Messages -->
+        <div th:if="${success}" class="alert alert-success">
+            <span th:text="${success}"></span>
+            <button type="button" class="alert-close" onclick="this.parentElement.style.display='none'">×</button>
+        </div>
+
+        <div th:if="${error}" class="alert alert-error">
+            <span th:text="${error}"></span>
+            <button type="button" class="alert-close" onclick="this.parentElement.style.display='none'">×</button>
+        </div>
+
+        <!-- Menu Items Grid -->
+        <div class="section">
+            <div th:if="${menuItems != null && !menuItems.isEmpty()}">
+                <div class="menu-grid">
+                    <div th:each="item : ${menuItems}" class="menu-card">
+                        <!-- Image Section -->
+                        <div class="menu-card-image" th:if="${item.imageUrl}">
+                            <img th:src="${item.imageUrl}" alt="Menu item image"
+                                 onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAwIiBoZWlnaHQ9IjIwMCIgdmlld0JveD0iMCAwIDMwMCAyMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3Qgd2lkdGg9IjMwMCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiNGMEYyRkYiLz48dGV4dCB4PSI1MCUiIHk9IjUwJSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE0IiBmaWxsPSIjOTk5Ij5ObyBJbWFnZTwvdGV4dD48L3N2Zz4='">
+                        </div>
+
+                        <div class="menu-card-header">
+                            <h3 th:text="${item.name}">Item Name</h3>
+                            <span class="price" th:text="'$' + ${#numbers.formatDecimal(item.price, 1, 2)}">
+                                $12.99
+                            </span>
+                        </div>
+
+                        <div class="menu-card-body">
+                            <p th:text="${item.description}" class="description">
+                                Item description goes here...
+                            </p>
+
+                            <div class="menu-card-meta">
+                                <span class="category" th:text="${item.category}">
+                                    Category
+                                </span>
+                                <span th:if="${item.available}" class="available">
+                                    ✅ Available
+                                </span>
+                                <span th:unless="${item.available}" class="unavailable">
+                                    ❌ Unavailable
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="menu-card-actions">
+                            <a th:href="@{/restaurant/menu/{id}/edit(id=${item.id})}" class="btn btn-sm btn-secondary">
+                                ✏️ Edit
+                            </a>
+                            <form th:action="@{/restaurant/menu/{id}/delete(id=${item.id})}" method="post"
+                                  style="display: inline;"
+                                  onsubmit="return confirm('Are you sure you want to delete this item?');">
+                                <button type="submit" class="btn btn-sm btn-danger">
+                                    🗑️ Delete
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Empty State -->
+            <div th:if="${menuItems == null || menuItems.isEmpty()}" class="empty-state">
+                <div class="empty-icon">🍽️</div>
+                <h3>No Menu Items Yet</h3>
+                <p>Start building your menu by adding your first item</p>
+                <a href="/restaurant/menu/add" class="btn btn-primary" style="margin-top: 20px;">
+                    ➕ Add First Item
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Auto-hide alerts after 5 seconds
+    setTimeout(() => {
+        const alerts = document.querySelectorAll('.alert');
+        alerts.forEach(alert => {
+            alert.style.transition = 'opacity 0.5s ease';
+            alert.style.opacity = '0';
+            setTimeout(() => {
+                alert.style.display = 'none';
+            }, 500);
+        });
+    }, 5000);
+</script>
+</body>
+</html>

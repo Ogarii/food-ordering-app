@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orders Management</title>
+    <link rel="stylesheet" th:href="@{/styles.css}">
+</head>
+<body>
+<div class="dashboard-container">
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <h2>🍽️ Restaurant Portal</h2>
+            <p>Order Management</p>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="/restaurant/dashboard" class="nav-item">
+                📊 Dashboard
+            </a>
+            <a href="/restaurant/menu" class="nav-item">
+                📋 Menu Management
+            </a>
+            <a href="/restaurant/orders" class="nav-item active">
+                📦 Orders
+            </a>
+            <a href="/restaurant/logout" class="nav-item">
+                🚪 Logout
+            </a>
+        </nav>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <header class="main-header">
+            <h1>Orders Management</h1>
+            <div class="header-actions">
+                <span class="order-count">Total Orders: [[${orders.size()}]]</span>
+            </div>
+        </header>
+
+        <!-- Order Filters -->
+        <div class="section">
+            <div class="filter-tabs">
+                <button class="filter-tab active" onclick="filterOrders('ALL')">All Orders</button>
+                <button class="filter-tab" onclick="filterOrders('PENDING')">Pending</button>
+                <button class="filter-tab" onclick="filterOrders('CONFIRMED')">Confirmed</button>
+                <button class="filter-tab" onclick="filterOrders('PREPARING')">Preparing</button>
+                <button class="filter-tab" onclick="filterOrders('READY')">Ready</button>
+                <button class="filter-tab" onclick="filterOrders('DELIVERED')">Delivered</button>
+            </div>
+        </div>
+
+        <!-- Orders List -->
+        <div class="section">
+            <div class="orders-container">
+                <div th:each="order : ${orders}" class="order-card" th:attr="data-status=${order.status}">
+                    <div class="order-card-header">
+                        <div class="order-info">
+                            <h3 th:text="${order.orderNumber}">ORD-12345</h3>
+                            <span class="order-time" th:text="${#temporals.format(order.orderTime, 'dd MMM yyyy HH:mm')}">
+                                10 Jan 2024 14:30
+                            </span>
+                        </div>
+                        <div class="order-amount">
+                            <span class="amount-label">Total</span>
+                            <span class="amount-value" th:text="'$' + ${order.totalAmount}">$45.99</span>
+                        </div>
+                    </div>
+
+                    <div class="order-card-body">
+                        <div class="customer-info">
+                            <p><strong>Customer:</strong> <span th:text="${order.customerName}">John Doe</span></p>
+                            <p th:if="${order.deliveryAddress}">
+                                <strong>Address:</strong> <span th:text="${order.deliveryAddress}">123 Main St</span>
+                            </p>
+                            <p th:if="${order.contactNumber}">
+                                <strong>Contact:</strong> <span th:text="${order.contactNumber}">+1234567890</span>
+                            </p>
+                        </div>
+
+                        <div class="order-items" th:if="${order.items}">
+                            <h4>Order Items:</h4>
+                            <ul>
+                                <li th:each="item : ${order.items}" th:text="${item.quantity} + 'x ' + ${item.menuItem.name}">
+                                    2x Burger
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="order-notes" th:if="${order.specialInstructions}">
+                            <p><strong>Special Instructions:</strong></p>
+                            <p th:text="${order.specialInstructions}" class="notes-text">No onions please</p>
+                        </div>
+                    </div>
+
+                    <div class="order-card-footer">
+                        <div class="order-status">
+                            <span class="status-badge"
+                                  th:classappend="${order.status == 'PENDING'} ? 'pending' :
+                                                 ${order.status == 'CONFIRMED'} ? 'confirmed' :
+                                                 ${order.status == 'PREPARING'} ? 'preparing' :
+                                                 ${order.status == 'READY'} ? 'ready' : 'delivered'"
+                                  th:text="${order.status}">
+                                PENDING
+                            </span>
+                        </div>
+
+                        <form th:action="@{/restaurant/orders/{id}/update-status(id=${order.id})}" method="post" class="status-form">
+                            <select name="status" class="status-select" th:value="${order.status}">
+                                <option value="PENDING" th:selected="${order.status == 'PENDING'}">Pending</option>
+                                <option value="CONFIRMED" th:selected="${order.status == 'CONFIRMED'}">Confirmed</option>
+                                <option value="PREPARING" th:selected="${order.status == 'PREPARING'}">Preparing</option>
+                                <option value="READY" th:selected="${order.status == 'READY'}">Ready</option>
+                                <option value="DELIVERED" th:selected="${order.status == 'DELIVERED'}">Delivered</option>
+                            </select>
+                            <button type="submit" class="btn btn-sm btn-primary">Update Status</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Empty State -->
+                <div th:if="${orders.isEmpty()}" class="empty-state">
+                    <div class="empty-icon">📦</div>
+                    <h3>No Orders Yet</h3>
+                    <p>Orders will appear here when customers place them</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function filterOrders(status) {
+        const orderCards = document.querySelectorAll('.order-card');
+        const filterTabs = document.querySelectorAll('.filter-tab');
+
+        // Update active tab
+        filterTabs.forEach(tab => tab.classList.remove('active'));
+        event.target.classList.add('active');
+
+        // Filter orders
+        orderCards.forEach(card => {
+            if (status === 'ALL' || card.getAttribute('data-status') === status) {
+                card.style.display = 'block';
+            } else {
+                card.style.display = 'none';
+            }
+        });
+    }
+</script>
+</body>
+</html>
